@@ -1,17 +1,16 @@
 (() => {
   "use strict";
 
+  const curtainIntro = document.getElementById("curtainIntro");
+
   const screens = {
-    prelude: document.getElementById("screenPrelude"),
     intro: document.getElementById("screenIntro"),
     camera: document.getElementById("screenCamera"),
     result: document.getElementById("screenResult"),
   };
 
-  const btnOpen = document.getElementById("btnOpen");
   const btnStart = document.getElementById("btnStart");
   const btnBackFromCamera = document.getElementById("btnBackFromCamera");
-  const btnSwitchCamera = document.getElementById("btnSwitchCamera");
   const btnRetryCamera = document.getElementById("btnRetryCamera");
   const btnShutter = document.getElementById("btnShutter");
   const btnCancelCountdown = document.getElementById("btnCancelCountdown");
@@ -31,9 +30,8 @@
   const photoCanvas = document.getElementById("photoCanvas");
   const ctx = photoCanvas.getContext("2d");
 
-  let activeScreen = "prelude";
+  let activeScreen = "intro";
   let mediaStream = null;
-  let facingMode = "user"; // Kamera depan secara default
   let countdownId = null;
   let countdownRemaining = 0;
 
@@ -103,7 +101,7 @@
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
-          facingMode: { ideal: facingMode },
+          facingMode: { ideal: "user" },
           width: { ideal: 1080 },
           height: { ideal: 1350 },
         },
@@ -117,7 +115,6 @@
 
       mediaStream = stream;
       cameraVideo.srcObject = stream;
-      cameraVideo.classList.toggle("is-rear", facingMode === "environment");
 
       try {
         await cameraVideo.play();
@@ -162,7 +159,6 @@
     countdownOverlay.hidden = true;
     btnCancelCountdown.hidden = true;
     btnShutter.disabled = !mediaStream;
-    btnSwitchCamera.disabled = false;
     cameraHint.textContent = "Arahkan wajah ke tengah";
   }
 
@@ -179,7 +175,6 @@
     // Default selalu hitung mundur 3 detik
     countdownRemaining = 3;
     btnShutter.disabled = true;
-    btnSwitchCamera.disabled = true;
     btnCancelCountdown.hidden = false;
     countdownOverlay.hidden = false;
     cameraHint.textContent = "Siap-siap senyum...";
@@ -234,14 +229,14 @@
     ctx.save();
     clearCanvas();
 
+    // Tone potret hangat halus
     if ("filter" in ctx) {
-      ctx.filter = "contrast(1.04) saturate(1.06) brightness(1.02) sepia(0.06)";
+      ctx.filter = "contrast(1.05) saturate(1.06) brightness(1.02) sepia(0.06)";
     }
 
-    if (facingMode === "user") {
-      ctx.translate(outW, 0);
-      ctx.scale(-1, 1);
-    }
+    // Kamera depan di-mirror agar hasil sesuai dengan cermin pratinjau
+    ctx.translate(outW, 0);
+    ctx.scale(-1, 1);
 
     ctx.drawImage(cameraVideo, sx, sy, sw, sh, 0, 0, outW, outH);
     ctx.restore();
@@ -256,7 +251,7 @@
       outH * 0.68
     );
     vignette.addColorStop(0, "rgba(36, 24, 15, 0)");
-    vignette.addColorStop(1, "rgba(36, 24, 15, 0.14)");
+    vignette.addColorStop(1, "rgba(36, 24, 15, 0.16)");
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, outW, outH);
     ctx.restore();
@@ -266,10 +261,6 @@
   }
 
   // Event listeners
-  btnOpen.addEventListener("click", () => {
-    showScreen("intro");
-  });
-
   btnStart.addEventListener("click", () => {
     clearCanvas();
     showScreen("camera");
@@ -279,11 +270,6 @@
   btnBackFromCamera.addEventListener("click", () => {
     stopCamera();
     showScreen("intro");
-  });
-
-  btnSwitchCamera.addEventListener("click", () => {
-    facingMode = facingMode === "user" ? "environment" : "user";
-    startCamera();
   });
 
   btnRetryCamera.addEventListener("click", () => {
@@ -324,7 +310,22 @@
     }
   });
 
-  window.requestAnimationFrame(() => {
-    screens.prelude.classList.add("is-visible");
-  });
+  // Jalankan transisi pembuka otomatis (~1.45 detik gelap hangat -> masuk ke Selamat Hari Ibu)
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduceMotion) {
+    if (curtainIntro) curtainIntro.remove();
+    screens.intro.classList.add("is-visible");
+  } else {
+    window.setTimeout(() => {
+      if (curtainIntro) curtainIntro.classList.add("is-done");
+      screens.intro.classList.add("is-visible");
+    }, 1350);
+
+    window.setTimeout(() => {
+      if (curtainIntro) curtainIntro.remove();
+    }, 2200);
+  }
 })();

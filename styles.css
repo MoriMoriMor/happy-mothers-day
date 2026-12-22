@@ -1,20 +1,25 @@
 :root {
-  --bg-paper: #f7f2e8;
-  --bg-paper-deep: #efe7d8;
-  --ink: #241c16;
-  --ink-soft: #5c5046;
-  --ink-muted: #7c6f63;
+  --bg-paper: #f6efe3;
+  --bg-paper-deep: #e8dcc8;
+  --ink: #241b14;
+  --ink-soft: #5c4e43;
+  --ink-muted: #7b6b5c;
 
-  --wood-dark: #2a1d15;
-  --wood-mid: #3e2b20;
+  --wood-light: #6e4931;
+  --wood-mid: #4a2f1e;
+  --wood-dark: #28180f;
+  --wood-deep: #1a0f09;
 
-  --brass-dark: #7d5f29;
-  --brass-mid: #b8944f;
+  --brass-bright: #f2dfa8;
+  --brass-light: #e2c57f;
+  --brass-mid: #be9748;
+  --brass-dark: #7d5b20;
 
-  --mat-ivory: #fbf8f1;
+  --mat-ivory: #f9f4ea;
+  --mat-warm: #efe6d6;
 
-  --accent: #2c2119;
-  --accent-ink: #faf6ee;
+  --accent: #2c2017;
+  --accent-ink: #faf5ec;
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -43,15 +48,102 @@ body {
   min-height: 100dvh;
   font-family: var(--font-body);
   color: var(--ink);
-  background: radial-gradient(
-    ellipse 85% 60% at 50% 0%,
-    #fdfbf6 0%,
-    var(--bg-paper) 58%,
-    var(--bg-paper-deep) 100%
-  );
+  background:
+    radial-gradient(
+      ellipse 78% 58% at 50% 18%,
+      #fdf9f1 0%,
+      var(--bg-paper) 56%,
+      var(--bg-paper-deep) 100%
+    );
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* ===========================
+   TRANSISI PEMBUKA OTOMATIS (~1.6 dtk)
+   =========================== */
+.curtain-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #2a1e16 0%,
+    #18110c 68%,
+    #110c08 100%
+  );
+  opacity: 1;
+  transition:
+    opacity 720ms var(--ease-out),
+    visibility 720ms step-end;
+}
+
+.curtain-intro.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.curtain-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: curtainDate 1450ms var(--ease-out) forwards;
+}
+
+.curtain-line {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(226, 197, 127, 0.72),
+    transparent
+  );
+  animation: expandLine 1050ms var(--ease-out) 120ms forwards;
+}
+
+.curtain-date {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: rgba(242, 223, 168, 0.9);
+  white-space: nowrap;
+}
+
+@keyframes curtainDate {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes expandLine {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 34px;
+  }
 }
 
 /* Tekstur kertas sangat halus */
@@ -60,7 +152,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.24;
+  opacity: 0.26;
   background-image: radial-gradient(rgba(61, 42, 31, 0.12) 0.55px, transparent 0.55px);
   background-size: 18px 18px;
 }
@@ -86,6 +178,7 @@ body {
   width: 100%;
   min-height: 100svh;
   min-height: 100dvh;
+  overflow: clip;
 }
 
 /* Transisi layar */
@@ -103,8 +196,8 @@ body {
   opacity: 0;
   transform: translateY(10px);
   transition:
-    opacity 420ms var(--ease-out),
-    transform 480ms var(--ease-out);
+    opacity 460ms var(--ease-out),
+    transform 520ms var(--ease-out);
 }
 
 .screen.is-active {
@@ -140,10 +233,10 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 0 28px;
+  min-height: 46px;
+  padding: 0 26px;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 500;
   letter-spacing: -0.005em;
   transition:
@@ -158,17 +251,17 @@ button:focus-visible {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #3a2b21 0%, var(--accent) 100%);
+  background: linear-gradient(180deg, #3c2c20 0%, var(--accent) 100%);
   color: var(--accent-ink);
   box-shadow:
-    0 10px 24px -10px rgba(36, 28, 22, 0.46),
+    0 12px 24px -10px rgba(36, 28, 22, 0.46),
     inset 0 1px 0 rgba(255, 245, 225, 0.14);
 }
 
 .btn-secondary {
   background: rgba(255, 252, 246, 0.92);
   color: var(--ink);
-  border: 1px solid rgba(125, 95, 41, 0.35);
+  border: 1px solid rgba(125, 91, 32, 0.35);
 }
 
 .btn-sm {
@@ -178,36 +271,41 @@ button:focus-visible {
 }
 
 .btn-text {
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 14px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
   text-decoration: underline;
-  text-decoration-color: rgba(92, 80, 70, 0.28);
+  text-decoration-color: rgba(92, 78, 67, 0.28);
   text-underline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover,
   .camera-launch-btn:hover {
-    background: linear-gradient(180deg, #473529 0%, #34271d 100%);
+    background: linear-gradient(180deg, #4b3829 0%, #36271c 100%);
     box-shadow:
       0 14px 28px -12px rgba(36, 28, 22, 0.54),
       inset 0 1px 0 rgba(255, 245, 225, 0.18);
   }
 
+  .camera-launch-btn:hover .launch-ring {
+    transform: scale(1.08);
+    border-color: rgba(190, 151, 72, 0.65);
+  }
+
   .btn-secondary:hover {
     background: #ffffff;
-    border-color: rgba(125, 95, 41, 0.6);
+    border-color: rgba(125, 91, 32, 0.6);
   }
 
   .btn-text:hover {
     color: var(--ink);
-    text-decoration-color: rgba(36, 28, 22, 0.55);
+    text-decoration-color: rgba(36, 27, 20, 0.55);
   }
 
   .icon-btn:hover {
-    background: rgba(36, 28, 22, 0.06);
+    background: rgba(36, 27, 20, 0.06);
     color: var(--ink);
   }
 
@@ -217,77 +315,145 @@ button:focus-visible {
 }
 
 /* ===========================
-   0. LAYAR PRELUDE
-   =========================== */
-.screen-prelude {
-  align-items: center;
-  justify-content: center;
-}
-
-.prelude-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  text-align: center;
-  padding: 20px;
-}
-
-.prelude-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 8vw, 2.75rem);
-  font-weight: 500;
-  font-style: italic;
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-/* ===========================
-   1. LAYAR UCAPAN
+   1. LAYAR UCAPAN — KARTU HANGAT & TERKOMPOSISI
    =========================== */
 .screen-intro {
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
-.intro-inner {
-  width: 100%;
-  max-width: 460px;
+.greeting-card {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 58px 34px 52px;
+  border-radius: 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 32px;
-  padding: 24px 8px;
+  background:
+    linear-gradient(
+      172deg,
+      rgba(255, 252, 246, 0.94) 0%,
+      rgba(248, 241, 228, 0.9) 100%
+    );
+  box-shadow:
+    0 32px 64px -30px rgba(40, 24, 15, 0.24),
+    0 8px 20px -12px rgba(40, 24, 15, 0.1),
+    0 0 0 1px rgba(190, 151, 72, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  transition:
+    transform 680ms var(--ease-spring),
+    opacity 540ms var(--ease-out);
+}
+
+.screen-intro:not(.is-visible) .greeting-card {
+  transform: translateY(16px) scale(0.985);
+  opacity: 0;
+}
+
+.greeting-glow {
+  position: absolute;
+  top: -72px;
+  left: 50%;
+  width: 300px;
+  height: 190px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(226, 197, 127, 0.28) 0%,
+    rgba(226, 197, 127, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.greeting-emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  color: #9b7734;
+}
+
+.emblem-rule {
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(190, 151, 72, 0.58),
+    transparent
+  );
 }
 
 .intro-title {
+  position: relative;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.9rem, 11vw, 4.2rem);
+  font-size: clamp(2.4rem, 9.2vw, 3.25rem);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.015em;
   color: var(--ink);
+  text-wrap: balance;
+}
+
+.greeting-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 1px;
+  margin: 28px 0 32px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(190, 151, 72, 0.48),
+    transparent
+  );
+}
+
+.divider-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brass-mid);
+  box-shadow: 0 0 0 4px rgba(249, 244, 234, 0.95);
 }
 
 .camera-launch-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #3a2b21 0%, var(--accent) 100%);
+  background: linear-gradient(180deg, #3e2d21 0%, var(--accent) 100%);
   color: var(--accent-ink);
   box-shadow:
-    0 12px 26px -12px rgba(36, 28, 22, 0.5),
-    inset 0 1px 0 rgba(255, 245, 225, 0.14);
+    0 14px 28px -12px rgba(36, 27, 20, 0.52),
+    inset 0 1px 0 rgba(255, 245, 225, 0.16);
   transition:
     transform 130ms var(--ease-out),
     background-color 180ms var(--ease-out),
     box-shadow 180ms var(--ease-out);
+}
+
+.launch-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(190, 151, 72, 0.4);
+  pointer-events: none;
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
 }
 
 .camera-launch-btn:active {
@@ -337,8 +503,9 @@ button:focus-visible {
   transform: scale(0.96);
 }
 
-.icon-btn.icon-only {
-  justify-self: end;
+.topbar-spacer {
+  width: 40px;
+  height: 40px;
 }
 
 .camera-hint {
@@ -363,19 +530,22 @@ button:focus-visible {
 .viewfinder-card {
   width: min(100%, 370px, calc(min(64dvh, 520px) * 0.8));
   aspect-ratio: 4 / 5;
-  padding: 8px;
+  padding: 10px;
   border-radius: 14px;
-  background: var(--wood-dark);
-  box-shadow: 0 22px 46px -24px rgba(36, 28, 22, 0.42);
+  background: linear-gradient(155deg, #543724 0%, var(--wood-dark) 100%);
+  box-shadow:
+    0 24px 48px -22px rgba(36, 24, 15, 0.48),
+    inset 0 1px 0 rgba(255, 232, 198, 0.2);
 }
 
 .viewfinder-frame {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 7px;
   overflow: hidden;
   background: #1c1612;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 #cameraVideo {
@@ -385,10 +555,6 @@ button:focus-visible {
   object-fit: cover;
   transform: scaleX(-1);
   background: #1c1612;
-}
-
-#cameraVideo.is-rear {
-  transform: none;
 }
 
 .camera-state {
@@ -516,7 +682,7 @@ button:focus-visible {
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink-soft);
-  background: rgba(36, 28, 22, 0.06);
+  background: rgba(36, 27, 20, 0.06);
 }
 
 .pill-cancel[hidden] {
@@ -531,7 +697,7 @@ button:focus-visible {
   padding: 4px;
   background: transparent;
   border: 2.5px solid var(--accent);
-  box-shadow: 0 8px 20px -10px rgba(36, 28, 22, 0.36);
+  box-shadow: 0 8px 20px -10px rgba(36, 27, 20, 0.36);
   transition:
     transform 120ms var(--ease-out),
     opacity 180ms var(--ease-out);
@@ -547,7 +713,7 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: linear-gradient(180deg, #3c2c21 0%, var(--accent) 100%);
+  background: linear-gradient(180deg, #3c2c20 0%, var(--accent) 100%);
   transition: transform 130ms var(--ease-out);
 }
 
@@ -560,7 +726,7 @@ button:focus-visible {
 }
 
 /* ===========================
-   3. LAYAR HASIL — PLAKAT BEST MOM (SEDERHANA & BERSIH)
+   3. LAYAR HASIL — FIGURA KAYU & KUNINGAN BEST EMPLOYEE
    =========================== */
 .screen-result {
   align-items: center;
@@ -569,7 +735,7 @@ button:focus-visible {
 
 .result-inner {
   width: 100%;
-  max-width: 390px;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -580,13 +746,13 @@ button:focus-visible {
 
 .plaque {
   width: 100%;
-  max-width: 318px;
+  max-width: 344px;
   margin: 0;
   opacity: 0;
-  transform: translateY(14px) scale(0.975);
+  transform: translateY(16px) scale(0.97);
   transition:
-    opacity 540ms var(--ease-spring),
-    transform 620ms var(--ease-spring);
+    opacity 560ms var(--ease-spring),
+    transform 660ms var(--ease-spring);
 }
 
 .screen-result.is-visible .plaque {
@@ -594,20 +760,104 @@ button:focus-visible {
   transform: translateY(0) scale(1);
 }
 
-/* Satu bingkai kayu bersih tanpa banyak garis tepi */
-.plaque-wood {
-  padding: 12px;
-  border-radius: 8px;
-  background: linear-gradient(160deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
+/* Bingkai kayu mahoni/walnut berprofil 3D (tanpa tumpukan garis tepi kawat) */
+.plaque-frame {
+  position: relative;
+  padding: 20px;
+  border-radius: 6px;
+  background:
+    /* Serat kayu halus */
+    repeating-linear-gradient(
+      91deg,
+      rgba(255, 224, 185, 0.03) 0px,
+      rgba(255, 224, 185, 0.03) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      89deg,
+      rgba(0, 0, 0, 0.06) 0px,
+      rgba(0, 0, 0, 0.06) 3px,
+      transparent 3px,
+      transparent 14px
+    ),
+    /* Bevel cahaya di kiri-atas dan bayangan di kanan-bawah */
+    linear-gradient(
+      142deg,
+      var(--wood-light) 0%,
+      var(--wood-mid) 30%,
+      var(--wood-dark) 74%,
+      var(--wood-deep) 100%
+    );
   box-shadow:
-    0 24px 48px -22px rgba(36, 24, 15, 0.48),
-    0 8px 18px -12px rgba(36, 24, 15, 0.28);
+    /* Bayangan gantung dinding berlapis */
+    0 34px 60px -20px rgba(32, 19, 11, 0.56),
+    0 14px 26px -12px rgba(32, 19, 11, 0.36),
+    0 3px 6px rgba(32, 19, 11, 0.2),
+    /* Kilau bevel tepi luar kayu */
+    inset 1.5px 1.5px 0 rgba(255, 226, 186, 0.24),
+    inset -2px -2px 3px rgba(0, 0, 0, 0.52),
+    /* Profil cekung dalam kayu */
+    inset 0 0 0 6px rgba(24, 13, 8, 0.28);
+  overflow: hidden;
 }
 
-.plaque-mat {
-  padding: 18px 16px 14px;
+/* Pantulan kaca sangat halus di sudut kiri-atas plakat */
+.plaque-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    126deg,
+    rgba(255, 250, 238, 0.14) 0%,
+    rgba(255, 250, 238, 0.04) 24%,
+    transparent 44%,
+    transparent 100%
+  );
+}
+
+/* Permukaan mat krem tebal di dalam figura */
+.plaque-surface {
+  position: relative;
+  z-index: 1;
+  padding: 18px 18px 14px;
   border-radius: 2px;
-  background: var(--mat-ivory);
+  background: linear-gradient(
+    172deg,
+    #fdfaf3 0%,
+    var(--mat-ivory) 52%,
+    var(--mat-warm) 100%
+  );
+  box-shadow:
+    /* Kedalaman cekungan mat di dalam kayu */
+    0 0 0 2.5px #b99345,
+    inset 0 3px 9px rgba(30, 18, 10, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.plaque-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--brass-bright) 0%,
+    var(--brass-mid) 62%,
+    var(--brass-dark) 100%
+  );
+  color: #2c1d0f;
+  box-shadow:
+    0 3px 8px -3px rgba(40, 24, 15, 0.45),
+    inset 0 1px 1px rgba(255, 250, 232, 0.72);
+}
+
+.laurel-icon {
+  display: block;
 }
 
 .plaque-overline {
@@ -619,12 +869,18 @@ button:focus-visible {
   color: var(--brass-dark);
 }
 
+/* Cekungan foto fisik di dalam mat */
 .portrait-well {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
   border-radius: 2px;
-  background: #eae2d3;
+  overflow: hidden;
+  background: #dfd5c4;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(125, 91, 32, 0.35),
+    inset 0 3px 10px rgba(26, 15, 9, 0.34);
 }
 
 #photoCanvas {
@@ -634,47 +890,93 @@ button:focus-visible {
   object-fit: cover;
 }
 
-/* Pelat kuningan sederhana */
+/* Pelat kuningan timbul khas figura karyawan terbaik */
 .brass-plate {
-  margin-top: 14px;
-  padding: 12px 16px;
-  border-radius: 2px;
+  position: relative;
+  margin-top: 15px;
+  padding: 13px 24px 12px;
+  border-radius: 3px;
   background: linear-gradient(
-    118deg,
-    #cca963 0%,
-    #edd9a3 36%,
-    #dab973 66%,
-    #c6a158 100%
+    116deg,
+    #b68e42 0%,
+    var(--brass-bright) 24%,
+    #d4b064 46%,
+    #f5e5b4 66%,
+    #bf9648 88%,
+    #9f7830 100%
   );
-  box-shadow: 0 2px 6px -4px rgba(36, 24, 15, 0.35);
+  box-shadow:
+    0 6px 14px -6px rgba(32, 19, 11, 0.52),
+    0 1px 2px rgba(32, 19, 11, 0.25),
+    inset 0 1px 0 rgba(255, 252, 236, 0.8),
+    inset 0 -1.5px 0 rgba(94, 67, 22, 0.42);
+}
+
+/* Empat sekrup kubah kuningan di sudut pelat */
+.screw {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    #fff7df 0%,
+    #b58f44 55%,
+    #5f4316 100%
+  );
+  box-shadow:
+    0 1px 1.5px rgba(30, 18, 8, 0.4),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.7);
+}
+
+.screw-tl {
+  top: 7px;
+  left: 7px;
+}
+
+.screw-tr {
+  top: 7px;
+  right: 7px;
+}
+
+.screw-bl {
+  bottom: 7px;
+  left: 7px;
+}
+
+.screw-br {
+  bottom: 7px;
+  right: 7px;
 }
 
 .plaque-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.72rem;
+  font-size: 1.88rem;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.02;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #2b1d11;
+  color: #26180d;
+  text-shadow: 0 1px 0 rgba(255, 250, 232, 0.65);
 }
 
 .plaque-period {
   margin: 3px 0 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 500;
-  line-height: 1.25;
-  color: #463119;
+  line-height: 1.2;
+  color: #412b15;
+  text-shadow: 0 1px 0 rgba(255, 250, 232, 0.52);
 }
 
 .plaque-stamp {
-  margin: 12px 0 0;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  margin: 11px 0 0;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   color: var(--ink-muted);
 }
 
@@ -682,31 +984,59 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   width: 100%;
 }
 
-/* Layar pendek */
-@media (max-height: 700px) {
+/* Layar pendek agar tetap muat tanpa scrollbar */
+@media (max-height: 760px) {
   .result-inner {
     gap: 14px;
   }
 
   .plaque {
-    max-width: 280px;
+    max-width: 300px;
   }
 
-  .plaque-mat {
-    padding: 14px 13px 11px;
+  .plaque-frame {
+    padding: 15px;
+  }
+
+  .plaque-surface {
+    padding: 13px 14px 10px;
+  }
+
+  .plaque-badge {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+  }
+
+  .laurel-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .plaque-overline {
+    margin-bottom: 8px;
+    font-size: 0.58rem;
   }
 
   .brass-plate {
-    margin-top: 10px;
-    padding: 9px 12px;
+    margin-top: 11px;
+    padding: 10px 18px 9px;
   }
 
   .plaque-title {
-    font-size: 1.52rem;
+    font-size: 1.6rem;
+  }
+
+  .plaque-period {
+    font-size: 0.9rem;
+  }
+
+  .plaque-stamp {
+    margin-top: 8px;
   }
 
   .viewfinder-card {
@@ -715,6 +1045,10 @@ button:focus-visible {
 }
 
 @media (max-width: 390px) {
+  .greeting-card {
+    padding: 48px 24px 44px;
+  }
+
   .camera-hint {
     font-size: 0.78rem;
   }
@@ -722,6 +1056,10 @@ button:focus-visible {
 
 /* Hormati preferensi pengurangan gerak */
 @media (prefers-reduced-motion: reduce) {
+  .curtain-intro {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
