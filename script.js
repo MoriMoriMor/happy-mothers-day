@@ -1,9 +1,8 @@
 (() => {
   "use strict";
 
-  const curtainIntro = document.getElementById("curtainIntro");
-
   const screens = {
+    cover: document.getElementById("screenCover"),
     intro: document.getElementById("screenIntro"),
     camera: document.getElementById("screenCamera"),
     result: document.getElementById("screenResult"),
@@ -30,7 +29,7 @@
   const photoCanvas = document.getElementById("photoCanvas");
   const ctx = photoCanvas.getContext("2d");
 
-  let activeScreen = "intro";
+  let activeScreen = "cover";
   let mediaStream = null;
   let countdownId = null;
   let countdownRemaining = 0;
@@ -261,6 +260,35 @@
   }
 
   // Event listeners
+  function openGreeting() {
+    if (activeScreen !== "cover") return;
+    const coverEl = screens.cover;
+    const introEl = screens.intro;
+
+    activeScreen = "intro";
+    introEl.classList.add("is-active");
+    introEl.setAttribute("aria-hidden", "false");
+    void introEl.offsetWidth;
+    introEl.classList.add("is-visible");
+
+    coverEl.classList.remove("is-visible");
+    coverEl.setAttribute("aria-hidden", "true");
+    coverEl.style.pointerEvents = "none";
+
+    window.setTimeout(() => {
+      coverEl.classList.remove("is-active");
+      coverEl.style.pointerEvents = "";
+    }, 640);
+  }
+
+  screens.cover.addEventListener("click", openGreeting);
+  screens.cover.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openGreeting();
+    }
+  });
+
   btnStart.addEventListener("click", () => {
     clearCanvas();
     showScreen("camera");
@@ -310,22 +338,4 @@
     }
   });
 
-  // Jalankan transisi pembuka otomatis (~1.45 detik gelap hangat -> masuk ke Selamat Hari Ibu)
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (reduceMotion) {
-    if (curtainIntro) curtainIntro.remove();
-    screens.intro.classList.add("is-visible");
-  } else {
-    window.setTimeout(() => {
-      if (curtainIntro) curtainIntro.classList.add("is-done");
-      screens.intro.classList.add("is-visible");
-    }, 1350);
-
-    window.setTimeout(() => {
-      if (curtainIntro) curtainIntro.remove();
-    }, 2200);
-  }
 })();

@@ -61,44 +61,52 @@ body {
 }
 
 /* ===========================
-   TRANSISI PEMBUKA OTOMATIS (~1.6 dtk)
+   0. HALAMAN AWAL (TEKAN DI MANA SAJA)
    =========================== */
-.curtain-intro {
+.screen-cover {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: flex;
+  z-index: 40;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   background: radial-gradient(
     circle at 50% 45%,
     #2a1e16 0%,
     #18110c 68%,
     #110c08 100%
   );
-  opacity: 1;
+  transform: none;
   transition:
-    opacity 720ms var(--ease-out),
-    visibility 720ms step-end;
+    opacity 620ms var(--ease-out),
+    visibility 620ms step-end;
 }
 
-.curtain-intro.is-done {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.screen-cover:focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: -8px;
 }
 
-.curtain-mark {
+.cover-mark {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 0 24px;
   opacity: 0;
-  transform: translateY(4px);
-  animation: curtainDate 1450ms var(--ease-out) forwards;
+  transform: translateY(5px);
+  animation: coverReveal 950ms var(--ease-out) 120ms forwards;
+  transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
 }
 
-.curtain-line {
+.screen-cover:active .cover-mark {
+  transform: scale(0.97);
+}
+
+.cover-line {
   width: 0;
   height: 1px;
   background: linear-gradient(
@@ -107,33 +115,26 @@ body {
     rgba(226, 197, 127, 0.72),
     transparent
   );
-  animation: expandLine 1050ms var(--ease-out) 120ms forwards;
+  animation: expandLine 950ms var(--ease-out) 220ms forwards;
 }
 
-.curtain-date {
-  font-size: 0.72rem;
+.cover-date {
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.28em;
-  color: rgba(242, 223, 168, 0.9);
+  padding-left: 0.28em;
+  color: rgba(242, 223, 168, 0.92);
   white-space: nowrap;
 }
 
-@keyframes curtainDate {
+@keyframes coverReveal {
   0% {
     opacity: 0;
     transform: translateY(6px);
   }
-  28% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  78% {
-    opacity: 1;
-    transform: translateY(0);
-  }
   100% {
-    opacity: 0;
-    transform: translateY(-4px);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -760,28 +761,19 @@ button:focus-visible {
   transform: translateY(0) scale(1);
 }
 
-/* Bingkai kayu mahoni/walnut berprofil 3D (tanpa tumpukan garis tepi kawat) */
+/* Bingkai kayu mahoni/walnut berprofil 3D (serat horizontal halus) */
 .plaque-frame {
   position: relative;
   padding: 20px;
   border-radius: 6px;
   background:
-    /* Serat kayu halus */
     repeating-linear-gradient(
-      91deg,
-      rgba(255, 224, 185, 0.03) 0px,
-      rgba(255, 224, 185, 0.03) 2px,
+      1deg,
+      rgba(255, 224, 185, 0.025) 0px,
+      rgba(255, 224, 185, 0.025) 2px,
       transparent 2px,
-      transparent 9px
+      transparent 11px
     ),
-    repeating-linear-gradient(
-      89deg,
-      rgba(0, 0, 0, 0.06) 0px,
-      rgba(0, 0, 0, 0.06) 3px,
-      transparent 3px,
-      transparent 14px
-    ),
-    /* Bevel cahaya di kiri-atas dan bayangan di kanan-bawah */
     linear-gradient(
       142deg,
       var(--wood-light) 0%,
@@ -836,36 +828,34 @@ button:focus-visible {
     inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
 
-.plaque-badge {
-  display: inline-flex;
+.plaque-header {
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 6px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    var(--brass-bright) 0%,
-    var(--brass-mid) 62%,
-    var(--brass-dark) 100%
-  );
-  color: #2c1d0f;
-  box-shadow:
-    0 3px 8px -3px rgba(40, 24, 15, 0.45),
-    inset 0 1px 1px rgba(255, 250, 232, 0.72);
+  gap: 8px;
+  margin: 2px 0 13px;
 }
 
-.laurel-icon {
+.plaque-flower {
+  flex: 0 0 auto;
   display: block;
+  color: #9e7a34;
+}
+
+.plaque-flower.is-mirrored {
+  transform: scaleX(-1);
 }
 
 .plaque-overline {
-  margin: 0 0 12px;
-  font-size: 0.62rem;
+  margin: 0;
+  padding-left: 0.16em;
+  font-size: 0.61rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
   text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
   color: var(--brass-dark);
 }
 
@@ -1006,20 +996,20 @@ button:focus-visible {
     padding: 13px 14px 10px;
   }
 
-  .plaque-badge {
-    width: 28px;
-    height: 28px;
-    margin-bottom: 4px;
+  .plaque-header {
+    gap: 6px;
+    margin: 0 0 9px;
   }
 
-  .laurel-icon {
+  .plaque-flower {
     width: 14px;
     height: 14px;
   }
 
   .plaque-overline {
-    margin-bottom: 8px;
-    font-size: 0.58rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
   }
 
   .brass-plate {
@@ -1056,8 +1046,13 @@ button:focus-visible {
 
 /* Hormati preferensi pengurangan gerak */
 @media (prefers-reduced-motion: reduce) {
-  .curtain-intro {
-    display: none;
+  .cover-mark {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cover-line {
+    width: 34px;
   }
 
   *,
