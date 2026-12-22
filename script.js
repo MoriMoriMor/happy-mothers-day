@@ -2,17 +2,18 @@
   "use strict";
 
   const screens = {
+    prelude: document.getElementById("screenPrelude"),
     intro: document.getElementById("screenIntro"),
     camera: document.getElementById("screenCamera"),
     result: document.getElementById("screenResult"),
   };
 
+  const btnOpen = document.getElementById("btnOpen");
   const btnStart = document.getElementById("btnStart");
   const btnBackFromCamera = document.getElementById("btnBackFromCamera");
   const btnSwitchCamera = document.getElementById("btnSwitchCamera");
   const btnRetryCamera = document.getElementById("btnRetryCamera");
   const btnShutter = document.getElementById("btnShutter");
-  const btnTimerToggle = document.getElementById("btnTimerToggle");
   const btnCancelCountdown = document.getElementById("btnCancelCountdown");
   const btnRetake = document.getElementById("btnRetake");
   const btnReadAgain = document.getElementById("btnReadAgain");
@@ -30,10 +31,9 @@
   const photoCanvas = document.getElementById("photoCanvas");
   const ctx = photoCanvas.getContext("2d");
 
-  let activeScreen = "intro";
+  let activeScreen = "prelude";
   let mediaStream = null;
   let facingMode = "user"; // Kamera depan secara default
-  let useTimer = true;
   let countdownId = null;
   let countdownRemaining = 0;
 
@@ -45,15 +45,12 @@
 
     prevEl.classList.remove("is-visible");
     prevEl.setAttribute("aria-hidden", "true");
-
-    // Sembunyikan layar lama segera agar transisi rapi di mobile
     prevEl.classList.remove("is-active");
 
     nextEl.classList.add("is-active");
     nextEl.setAttribute("aria-hidden", "false");
     activeScreen = target;
 
-    // Force reflow agar transition berjalan mulus
     void nextEl.offsetWidth;
     nextEl.classList.add("is-visible");
     window.scrollTo(0, 0);
@@ -113,7 +110,6 @@
         audio: false,
       });
 
-      // Jika pengguna sudah pindah layar saat izin baru diberikan
       if (activeScreen !== "camera") {
         stream.getTracks().forEach((track) => track.stop());
         return;
@@ -180,11 +176,7 @@
   function startCaptureSequence() {
     if (!mediaStream || countdownId !== null) return;
 
-    if (!useTimer) {
-      capturePhoto();
-      return;
-    }
-
+    // Default selalu hitung mundur 3 detik
     countdownRemaining = 3;
     btnShutter.disabled = true;
     btnSwitchCamera.disabled = true;
@@ -219,12 +211,11 @@
       return;
     }
 
-    const outW = photoCanvas.width; // 800
-    const outH = photoCanvas.height; // 1000 (rasio 4:5)
+    const outW = photoCanvas.width;
+    const outH = photoCanvas.height;
     const targetRatio = outW / outH;
     const sourceRatio = videoW / videoH;
 
-    // Hitung crop tengah agar hasil sama persis dengan pratinjau object-fit: cover
     let sx = 0;
     let sy = 0;
     let sw = videoW;
@@ -243,12 +234,10 @@
     ctx.save();
     clearCanvas();
 
-    // Sentuhan warna potret hangat dan lembut (tanpa berlebihan)
     if ("filter" in ctx) {
       ctx.filter = "contrast(1.04) saturate(1.06) brightness(1.02) sepia(0.06)";
     }
 
-    // Mirror khusus kamera depan agar hasil sesuai dengan cermin pratinjau
     if (facingMode === "user") {
       ctx.translate(outW, 0);
       ctx.scale(-1, 1);
@@ -257,7 +246,6 @@
     ctx.drawImage(cameraVideo, sx, sy, sw, sh, 0, 0, outW, outH);
     ctx.restore();
 
-    // Vinyet tipis agar terasa seperti foto potret berbingkai
     ctx.save();
     const vignette = ctx.createRadialGradient(
       outW / 2,
@@ -268,17 +256,20 @@
       outH * 0.68
     );
     vignette.addColorStop(0, "rgba(36, 24, 15, 0)");
-    vignette.addColorStop(1, "rgba(36, 24, 15, 0.16)");
+    vignette.addColorStop(1, "rgba(36, 24, 15, 0.14)");
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, outW, outH);
     ctx.restore();
 
-    // Matikan kamera segera setelah foto diambil (privasi & hemat baterai)
     stopCamera();
     showScreen("result");
   }
 
   // Event listeners
+  btnOpen.addEventListener("click", () => {
+    showScreen("intro");
+  });
+
   btnStart.addEventListener("click", () => {
     clearCanvas();
     showScreen("camera");
@@ -297,12 +288,6 @@
 
   btnRetryCamera.addEventListener("click", () => {
     startCamera();
-  });
-
-  btnTimerToggle.addEventListener("click", () => {
-    useTimer = !useTimer;
-    btnTimerToggle.classList.toggle("is-on", useTimer);
-    btnTimerToggle.setAttribute("aria-pressed", String(useTimer));
   });
 
   btnShutter.addEventListener("click", () => {
@@ -325,7 +310,6 @@
     showScreen("intro");
   });
 
-  // Pastikan stream kamera selalu dilepas saat tab ditutup atau disembunyikan
   window.addEventListener("pagehide", () => {
     stopCamera();
   });
@@ -340,8 +324,7 @@
     }
   });
 
-  // Aktifkan layar pembuka dengan fade-in halus
   window.requestAnimationFrame(() => {
-    screens.intro.classList.add("is-visible");
+    screens.prelude.classList.add("is-visible");
   });
 })();
