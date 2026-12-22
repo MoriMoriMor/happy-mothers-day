@@ -260,25 +260,40 @@
   }
 
   // Event listeners
+  let coverTransitioning = false;
+
   function openGreeting() {
-    if (activeScreen !== "cover") return;
+    if (activeScreen !== "cover" || coverTransitioning) return;
+    coverTransitioning = true;
+
     const coverEl = screens.cover;
     const introEl = screens.intro;
 
+    // Tampilkan halaman ucapan tepat di bawah tirai yang sedang memudar
     activeScreen = "intro";
     introEl.classList.add("is-active");
     introEl.setAttribute("aria-hidden", "false");
     void introEl.offsetWidth;
-    introEl.classList.add("is-visible");
 
+    coverEl.classList.add("is-leaving");
     coverEl.classList.remove("is-visible");
     coverEl.setAttribute("aria-hidden", "true");
-    coverEl.style.pointerEvents = "none";
 
-    window.setTimeout(() => {
-      coverEl.classList.remove("is-active");
-      coverEl.style.pointerEvents = "";
-    }, 640);
+    // Mulai memunculkan kartu Selamat Hari Ibu selagi tirai masih larut
+    window.requestAnimationFrame(() => {
+      introEl.classList.add("is-visible");
+    });
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    window.setTimeout(
+      () => {
+        coverEl.classList.remove("is-active", "is-leaving");
+      },
+      reduceMotion ? 0 : 940
+    );
   }
 
   screens.cover.addEventListener("click", openGreeting);
